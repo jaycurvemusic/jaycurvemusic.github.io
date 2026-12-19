@@ -7,6 +7,7 @@
   <meta name="description" content="Overview of Curved Forge, an independent Windows digital audio workstation built with a native C++ audio engine and a C# / WPF desktop interface.">
   <meta name="color-scheme" content="dark">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/gallery.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -126,11 +127,145 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="cf-screenshots-heading">
+    <section class="section" id="screenshots" aria-labelledby="cf-screenshots-heading">
       <div class="container">
         <span class="section-label">Visual Preview</span>
-        <h2 id="cf-screenshots-heading">Screenshots</h2>
-        <p class="screenshot-note">Authentic application screenshots will be published on this page once interface refinement reaches a suitable milestone. No mockups or generated images are used in their place.</p>
+        <h2 id="cf-screenshots-heading">Curved Forge Screenshots</h2>
+        <p>A closer look at Curved Forge's arrangement workspace, native instruments, effects and MIDI editing tools. These screenshots show the application during active development.</p>
+
+        <!-- 1. Workspace & MIDI -->
+        <div class="gallery-group">
+          <h3 class="gallery-group-title">Workspace &amp; MIDI</h3>
+          <div class="gallery-grid gallery-grid--single">
+            <figure class="gallery-card">
+              <button class="gallery-trigger" type="button" data-title="Arrangement &amp; Piano Roll" data-caption="The arrangement timeline and Piano Roll provide a shared workspace for composing and editing MIDI. Tracks, clips, notes, velocity and timing controls remain directly accessible.">
+                <img class="gallery-img" src="assets/img/Forgepianorollarrangement.png" alt="Curved Forge arrangement timeline and Piano Roll workspace showing MIDI tracks, clips, notes and velocity editor" width="1919" height="1131" decoding="async">
+              </button>
+              <figcaption class="gallery-caption">
+                <span class="gallery-caption-title">Arrangement &amp; Piano Roll</span>
+                <span class="gallery-caption-text">The arrangement timeline and Piano Roll provide a shared workspace for composing and editing MIDI. Tracks, clips, notes, velocity and timing controls remain directly accessible.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <button class="gallery-trigger" type="button" data-title="Drum MIDI Editing" data-caption="Drum editing uses named lanes for loaded drum pads, with a dedicated velocity editor below. Patterns can be created and adjusted directly on the timeline.">
+                <img class="gallery-img" src="assets/img/Forgedrumroll.png" alt="Curved Forge drum Piano Roll showing named lanes for loaded pads and a dedicated velocity editor below" width="1147" height="622" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="gallery-caption">
+                <span class="gallery-caption-title">Drum MIDI Editing</span>
+                <span class="gallery-caption-text">Drum editing uses named lanes for loaded drum pads, with a dedicated velocity editor below. Patterns can be created and adjusted directly on the timeline.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 2. Native Instruments -->
+        <div class="gallery-group">
+          <h3 class="gallery-group-title">Native Instruments</h3>
+          <div class="gallery-grid gallery-grid--two">
+            <figure class="gallery-card">
+              <button class="gallery-trigger" type="button" data-title="Forge Synth" data-caption="Curved Forge's native synthesizer combines two oscillators, filter controls, envelopes and LFO modulation in a consistent editing interface. Graphical displays provide immediate feedback on the selected settings.">
+                <img class="gallery-img" src="assets/img/Forge_synth.png" alt="Forge Synth native synthesizer interface with two oscillators, filter response display, amp and filter envelopes, and LFO controls" width="1169" height="897" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="gallery-caption">
+                <span class="gallery-caption-title">Forge Synth</span>
+                <span class="gallery-caption-text">Curved Forge's native synthesizer combines two oscillators, filter controls, envelopes and LFO modulation in a consistent editing interface. Graphical displays provide immediate feedback on the selected settings.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <button class="gallery-trigger" type="button" data-title="Forge Drum Designer" data-caption="A native drum-synthesis instrument with waveform rendering, pitch and amplitude envelopes, and dedicated sound-shaping controls. Synthesized sounds can be previewed and exported as WAV files.">
+                <img class="gallery-img" src="assets/img/Forgedrumdesigner.png" alt="Forge Drum Designer interface showing rendered kick waveform, pitch and amplitude envelopes, shaping knobs and WAV export controls" width="966" height="604" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="gallery-caption">
+                <span class="gallery-caption-title">Forge Drum Designer</span>
+                <span class="gallery-caption-text">A native drum-synthesis instrument with waveform rendering, pitch and amplitude envelopes, and dedicated sound-shaping controls. Synthesized sounds can be previewed and exported as WAV files.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <button class="gallery-trigger" type="button" data-title="Forge Drum Sampler" data-caption="A 16-pad sample instrument with individual pad assignments and controls for volume, pan, pitch and velocity response.">
+                <img class="gallery-img" src="assets/img/Forgedrumsampler.png" alt="Forge Drum Sampler 16-pad interface with loaded drum samples and volume, pan, pitch and velocity controls" width="886" height="563" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="gallery-caption">
+                <span class="gallery-caption-title">Forge Drum Sampler</span>
+                <span class="gallery-caption-text">A 16-pad sample instrument with individual pad assignments and controls for volume, pan, pitch and velocity response.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 3. Audio Effects -->
+        <div class="gallery-group">
+          <h3 class="gallery-group-title">Audio Effects</h3>
+          <div class="gallery-grid gallery-grid--three">
+            <figure class="gallery-card">
+              <button class="gallery-trigger" type="button" data-title="Forge EQ" data-caption="A six-band equalizer with an editable frequency-response curve and real-time spectrum analysis. The spectrum displays the actual processed audio signal.">
+                <img class="gallery-img" src="assets/img/Forge_eq.png" alt="Forge EQ six-band equalizer displaying an editable response curve over a real-time post-EQ spectrum analyzer" width="466" height="341" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="gallery-caption">
+                <span class="gallery-caption-title">Forge EQ</span>
+                <span class="gallery-caption-text">A six-band equalizer with an editable frequency-response curve and real-time spectrum analysis. The spectrum displays the actual processed audio signal.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <button class="gallery-trigger" type="button" data-title="Forge Compressor" data-caption="A dynamics processor with threshold, ratio, knee, attack and release controls, internal and external sidechain options, and a graphical compression curve.">
+                <img class="gallery-img" src="assets/img/Forge_compressor.png" alt="Forge Compressor interface with calculated compression curve, gain-reduction meter, internal and external sidechain controls and timing knobs" width="463" height="345" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="gallery-caption">
+                <span class="gallery-caption-title">Forge Compressor</span>
+                <span class="gallery-caption-text">A dynamics processor with threshold, ratio, knee, attack and release controls, internal and external sidechain options, and a graphical compression curve.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <button class="gallery-trigger" type="button" data-title="Forge Limiter" data-caption="A native limiter with input, output and gain-reduction metering, adjustable lookahead and release, and selectable peak-limiting modes.">
+                <img class="gallery-img" src="assets/img/Forge_limiter.png" alt="Forge Limiter interface showing input, output and gain-reduction meters, lookahead and release controls, and True Peak / Sample Peak buttons" width="464" height="344" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="gallery-caption">
+                <span class="gallery-caption-title">Forge Limiter</span>
+                <span class="gallery-caption-text">A native limiter with input, output and gain-reduction metering, adjustable lookahead and release, and selectable peak-limiting modes.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <button class="gallery-trigger" type="button" data-title="Forge Delay" data-caption="A stereo delay with feedback, filtering, width and tempo-synchronization controls. Its graphical display illustrates repeat timing, relative levels and stereo routing. This is a calculated visualization of the effect settings, not a measured impulse response or live audio waveform.">
+                <img class="gallery-img" src="assets/img/Forge_delay.png" alt="Forge Delay interface with modeled repeat timing display, feedback, width, filter and tempo-sync controls" width="464" height="341" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="gallery-caption">
+                <span class="gallery-caption-title">Forge Delay</span>
+                <span class="gallery-caption-text">A stereo delay with feedback, filtering, width and tempo-synchronization controls. Its graphical display illustrates repeat timing, relative levels and stereo routing.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <button class="gallery-trigger" type="button" data-title="Forge Reverb" data-caption="A reverb processor with room, hall and plate modes. Its graphical display illustrates decay, pre-delay and high-frequency damping based on the current parameter settings. This is a calculated visualization of the effect settings, not a measured impulse response or live audio waveform.">
+                <img class="gallery-img" src="assets/img/Forge_reverb.png" alt="Forge Reverb interface with room, hall and plate modes, modeled decay curve, pre-delay, damping, filter, width and mix controls" width="466" height="345" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="gallery-caption">
+                <span class="gallery-caption-title">Forge Reverb</span>
+                <span class="gallery-caption-text">A reverb processor with room, hall and plate modes. Its graphical display illustrates decay, pre-delay and high-frequency damping based on the current parameter settings.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 4. Mixing -->
+        <div class="gallery-group">
+          <h3 class="gallery-group-title">Mixing</h3>
+          <div class="gallery-grid gallery-grid--single">
+            <figure class="gallery-card">
+              <button class="gallery-trigger" type="button" data-title="Mixer" data-caption="The mixer provides track-level volume, pan, mute, solo and signal metering within the same restrained visual language used throughout Curved Forge.">
+                <img class="gallery-img" src="assets/img/Forge_mixer.png" alt="Curved Forge mixer showing MIDI and audio channel strips with volume faders, pan controls, mute, solo and peak meters" width="608" height="486" loading="lazy" decoding="async">
+              </button>
+              <figcaption class="gallery-caption">
+                <span class="gallery-caption-title">Mixer</span>
+                <span class="gallery-caption-text">The mixer provides track-level volume, pan, mute, solo and signal metering within the same restrained visual language used throughout Curved Forge.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -171,5 +306,6 @@
   </footer>
 
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/gallery.js" defer></script>
 </body>
 </html>
