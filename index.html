@@ -103,7 +103,7 @@
             <p>At the core of Curved Forge is a native C++ audio engine using Windows WASAPI for audio output.</p>
             <p>The engine handles MIDI-driven instruments, multitrack processing and native DSP effects.</p>
             <p>Its development includes automated regression testing, memory-safety testing, latency analysis and performance measurements.</p>
-            <p>Latency reporting (PDC-A) and native track delay compensation (PDC-B) are implemented. Technical work continues on dynamic latency transitions and preparation for future plugin hosting.</p>
+            <p>Latency reporting (PDC-A), native track delay compensation (PDC-B), effect-chain latency changes (PDC-C) and external sidechain alignment (PDC-D) are implemented in the tested configurations. Work continues on remaining edge cases and preparation for future plugin hosting.</p>
 
             <div class="action-row">
               <a class="text-link" href="audio-engine.html">Audio Engine Details <span aria-hidden="true">&rarr;</span></a>
@@ -118,7 +118,7 @@
               <li>Multitrack mixing</li>
               <li>Native Forge FX processing</li>
               <li>External compressor sidechain</li>
-              <li>Latency reporting (PDC-A) and native track delay compensation (PDC-B)</li>
+              <li>Latency compensation (PDC-A through PDC-D) and sidechain alignment</li>
               <li>Debug and Release validation</li>
             </ul>
           </div>
@@ -142,16 +142,16 @@
               <li>Forge Drum Sampler</li>
               <li>Forge Drum Designer</li>
               <li>Multitrack mixer</li>
-              <li>Native Forge FX infrastructure</li>
-              <li>Latency reporting (PDC-A) and native track delay compensation (PDC-B)</li>
+              <li>Native Forge FX (EQ with real-time spectrum analyzer, Chorus, Delay, Reverb, Compressor, Limiter)</li>
+              <li>Latency compensation (PDC-A through PDC-D) and external sidechain alignment</li>
             </ul>
           </div>
 
           <div class="status-col status-col--active">
             <h3>Testing</h3>
             <ul class="plain-list">
-              <li>Dynamic latency transitions</li>
-              <li>External sidechain timing</li>
+              <li>Forge EQ spectrum analyzer listening and interaction acceptance</li>
+              <li>Device Rack scrollbar-area layout polish</li>
               <li>Forge Synth sound quality evaluation</li>
               <li>DSP performance, stability and UI refinement</li>
             </ul>
@@ -161,6 +161,7 @@
             <h3>Planned</h3>
             <ul class="plain-list">
               <li>VST3 and CLAP plugin hosting</li>
+              <li>Audio Quality Benchmark Suite (deferred until approaching closed beta)</li>
               <li>Expanded audio production workflows</li>
               <li>Additional music composition tools</li>
             </ul>

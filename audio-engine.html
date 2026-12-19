@@ -87,15 +87,19 @@
           </div>
           <div class="detail-row">
             <div class="detail-term">External Sidechain</div>
-            <p class="detail-def">Support for external compressor sidechain routing inside the native processing path.</p>
+            <p class="detail-def">External compressor sidechain routing with PDC-D timing alignment, sample-exact in the reported deterministic test cases (with a small floating-point tolerance for one routing-change comparison).</p>
           </div>
           <div class="detail-row">
             <div class="detail-term">Latency &amp; Delay Compensation</div>
-            <p class="detail-def">Latency reporting (PDC-A) and native track delay compensation (PDC-B) are implemented; dynamic latency transitions remain in testing.</p>
+            <p class="detail-def">Latency reporting (PDC-A), native track delay compensation (PDC-B), effect-chain latency changes (PDC-C) and external sidechain alignment (PDC-D) are implemented and tested in defined configurations.</p>
+          </div>
+          <div class="detail-row">
+            <div class="detail-term">Real-Time Processing</div>
+            <p class="detail-def">Analysis such as the Forge EQ spectrum display runs outside the real-time audio callback using preallocated buffers copied from the audio thread, keeping audio processing decoupled from UI rendering.</p>
           </div>
           <div class="detail-row">
             <div class="detail-term">Testing &amp; Validation</div>
-            <p class="detail-def">Development includes automated regression testing, memory-safety testing, latency analysis, performance measurements and both Debug and Release build validation.</p>
+            <p class="detail-def">Development combines automated regression testing, deterministic timing checks, memory-safety testing, objective audio measurements, practical listening and real-world workflow testing in Debug and Release builds. Offline test measurements are kept distinct from live WASAPI device measurements.</p>
           </div>
         </div>
       </div>
@@ -108,9 +112,9 @@
         <p>Several areas remain under active development or in future planning and should not be read as completed capabilities:</p>
 
         <div class="note-box">
-          <p><strong>Delay compensation:</strong> Native track delay compensation (PDC-B) is implemented, while dynamic latency transitions require further refinement.</p>
+          <p><strong>Delay compensation edge cases:</strong> PDC-C and PDC-D are implemented and verified in the tested configurations. Newly selected sidechain sources can have a brief initial period without earlier key history, and simultaneous lookahead transitions in two upstream limiters remain a documented edge case.</p>
           <p><strong>Plugin hosting:</strong> VST3 and CLAP plugin hosting are planned for future development and are not currently available.</p>
-          <p><strong>Benchmarks:</strong> Specific performance figures will only be published alongside documented, reproducible test conditions.</p>
+          <p><strong>Measurement philosophy &amp; future benchmark suite:</strong> Prioritizing audio quality, reliability and practical music-making over feature count, Curved Forge relies on automated regression testing, objective audio measurements, practical listening and workflow testing. A dedicated Audio Quality Benchmark Suite is planned as the project approaches closed beta to measure signal integrity, DSP behavior, timing accuracy, processing performance and stability. Results may eventually be published alongside their methods and limitations; no independent laboratory certification is implied, though independent testing may be considered later if revenue supports it.</p>
         </div>
 
         <div class="action-row">

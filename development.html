@@ -72,18 +72,19 @@
               <li>MIDI editing and playback</li>
               <li>Forge Synth, Drum Sampler and Drum Designer</li>
               <li>Multitrack mixer</li>
-              <li>Forge EQ, Chorus, Delay and Reverb</li>
-              <li>Forge Compressor with external sidechain routing</li>
+              <li>Forge EQ (with real-time post-EQ spectrum analyzer), Chorus, Delay and Reverb</li>
+              <li>Forge Compressor with external sidechain routing and PDC-D key alignment</li>
               <li>Forge Limiter (lookahead and 4x True Peak mode)</li>
-              <li>Latency reporting (PDC-A) and native track delay compensation (PDC-B)</li>
+              <li>Latency reporting (PDC-A), track delay compensation (PDC-B), effect-chain latency changes (PDC-C) and sidechain alignment (PDC-D)</li>
+              <li>Device Rack consistent 340-DIP outer card height</li>
             </ul>
           </div>
 
           <div class="status-col status-col--active">
             <h3>Testing</h3>
             <ul class="plain-list">
-              <li>Dynamic latency transitions</li>
-              <li>External sidechain timing</li>
+              <li>Forge EQ spectrum analyzer listening and floating-editor acceptance</li>
+              <li>Device Rack horizontal scrollbar-area layout polish</li>
               <li>Forge Synth sound quality evaluation</li>
               <li>DSP performance, stability and UI refinement</li>
             </ul>
@@ -93,6 +94,7 @@
             <h3>Planned</h3>
             <ul class="plain-list">
               <li>VST3 and CLAP plugin hosting</li>
+              <li>Audio Quality Benchmark Suite (deferred until approaching closed beta)</li>
               <li>Expanded audio production workflows</li>
               <li>Additional music composition tools</li>
             </ul>
@@ -130,11 +132,15 @@
         <div class="detail-list">
           <div class="detail-row">
             <div class="detail-term">Current Refinement</div>
-            <p class="detail-def">Refining dynamic latency transitions, improving external sidechain timing and continuing evaluation of Forge Synth sound quality alongside general stability and interface work.</p>
+            <p class="detail-def">Completing Forge EQ spectrum analyzer listening and floating-editor acceptance, polishing the Device Rack scrollbar-area gap and continuing evaluation of Forge Synth sound quality alongside stability and interface work.</p>
           </div>
           <div class="detail-row">
             <div class="detail-term">Plugin Hosting</div>
             <p class="detail-def">VST3 and CLAP plugin hosting are planned future work and are not currently implemented.</p>
+          </div>
+          <div class="detail-row">
+            <div class="detail-term">Benchmark Suite</div>
+            <p class="detail-def">A dedicated, versioned Audio Quality Benchmark Suite is deferred until the project approaches closed beta. It is intended to measure signal integrity, DSP behavior, timing accuracy, processing performance and stability using documented methods and limitations.</p>
           </div>
           <div class="detail-row">
             <div class="detail-term">Workflows &amp; Tools</div>
