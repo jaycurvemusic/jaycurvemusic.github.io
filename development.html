@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Development — Curved Sounds</title>
+  <meta name="description" content="Development status, technical development journal and public roadmap for Curved Forge by Jay Curve.">
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        CURVED SOUNDS
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        Menu
+      </button>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="curved-forge.html">Curved Forge</a></li>
+          <li><a href="audio-engine.html">Audio Engine</a></li>
+          <li><a href="development.html" aria-current="page">Development</a></li>
+          <li><a href="index.html#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section section-hero" aria-labelledby="dev-page-heading">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <span aria-current="page">Development</span>
+        </nav>
+
+        <span class="section-label">Engineering Record</span>
+        <h1 id="dev-page-heading">Development</h1>
+        <p class="lead">Status overview, chronological engineering notes and public roadmap for Curved Forge.</p>
+        <p>Curved Forge is an independent digital audio workstation developed by Jay Curve. Progress is documented incrementally with an emphasis on engineering, testing results and known limitations.</p>
+      </div>
+    </section>
+
+    <!-- 1. Development Status -->
+    <section class="section" id="development-status" aria-labelledby="dev-status-heading">
+      <div class="container">
+        <span class="section-label">Section 01</span>
+        <h2 id="dev-status-heading">Development Status</h2>
+        <p>Status reflects the current development build only; implemented functionality does not represent final user acceptance.</p>
+
+        <div class="status-grid">
+          <div class="status-col status-col--implemented">
+            <h3>Implemented</h3>
+            <ul class="plain-list">
+              <li>Native C++ audio engine (Windows WASAPI)</li>
+              <li>C# and WPF desktop interface</li>
+              <li>MIDI editing and playback</li>
+              <li>Forge Synth, Drum Sampler and Drum Designer</li>
+              <li>Multitrack mixer</li>
+              <li>Forge EQ, Chorus, Delay and Reverb</li>
+              <li>Forge Compressor with external sidechain routing</li>
+              <li>Forge Limiter (lookahead and 4x True Peak mode)</li>
+              <li>Latency reporting (PDC-A) and native track delay compensation (PDC-B)</li>
+            </ul>
+          </div>
+
+          <div class="status-col status-col--active">
+            <h3>Testing</h3>
+            <ul class="plain-list">
+              <li>Dynamic latency transitions</li>
+              <li>External sidechain timing</li>
+              <li>Forge Synth sound quality evaluation</li>
+              <li>DSP performance, stability and UI refinement</li>
+            </ul>
+          </div>
+
+          <div class="status-col status-col--planned">
+            <h3>Planned</h3>
+            <ul class="plain-list">
+              <li>VST3 and CLAP plugin hosting</li>
+              <li>Expanded audio production workflows</li>
+              <li>Additional music composition tools</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Development Journal -->
+    <section class="section" id="development-journal" aria-labelledby="dev-journal-heading">
+      <div class="container">
+        <span class="section-label">Section 02</span>
+        <h2 id="dev-journal-heading">Development Journal</h2>
+        <p>Development entries document technical milestones and engineering progress. Historical entries may appear without dates, while newer updates may use quarter-level labels. No release schedules or future feature deadlines are implied.</p>
+
+        <div class="journal-list" id="journal-entries" data-source="data/journal.json" aria-live="polite">
+          <div class="journal-empty">
+            No journal entries have been published yet.
+          </div>
+        </div>
+
+        <noscript>
+          <p class="screenshot-note">JavaScript is required to load published entries from <code>data/journal.json</code>.</p>
+        </noscript>
+
+        <div class="note-box">
+          <p>Entries load directly from the static file <code>data/journal.json</code> with no database, CMS or backend required. Only published entries are displayed; unpublished drafts remain hidden. Where validation figures come from an AI-assisted development workflow, they are noted as development-agent-reported results rather than independently verified public benchmarks.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Public Roadmap -->
+    <section class="section section-compact section-no-border" id="public-roadmap" aria-labelledby="roadmap-heading">
+      <div class="container">
+        <span class="section-label">Section 03</span>
+        <h2 id="roadmap-heading">Public Roadmap</h2>
+        <p>High-level priorities are shared without fixed release dates or speculative commitments.</p>
+
+        <div class="detail-list">
+          <div class="detail-row">
+            <div class="detail-term">Current Refinement</div>
+            <p class="detail-def">Refining dynamic latency transitions, improving external sidechain timing and continuing evaluation of Forge Synth sound quality alongside general stability and interface work.</p>
+          </div>
+          <div class="detail-row">
+            <div class="detail-term">Plugin Hosting</div>
+            <p class="detail-def">VST3 and CLAP plugin hosting are planned future work and are not currently implemented.</p>
+          </div>
+          <div class="detail-row">
+            <div class="detail-term">Workflows &amp; Tools</div>
+            <p class="detail-def">Expanded audio production workflows and additional composition tools, developed incrementally as core engine work stabilizes.</p>
+          </div>
+          <div class="detail-row">
+            <div class="detail-term">Public Release</div>
+            <p class="detail-def">No public release date, download, pricing or beta schedule has been announced.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="dev-notice" aria-label="Development Notice">
+    <div class="container">
+      <div class="dev-notice-inner">
+        <div class="dev-notice-title">Development Notice</div>
+        <p>Curved Forge is currently under active development and is not yet available as a public release. Features, interface details and technical specifications may change during development.</p>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <div>&copy; Curved Sounds &middot; Jay Curve</div>
+        <div class="footer-contact">Contact: jaycurve.music(a)gmail.com</div>
+      </div>
+      <ul class="footer-links" aria-label="Footer links">
+        <li><a href="curved-forge.html">Curved Forge</a></li>
+        <li><a href="audio-engine.html">Audio Engine</a></li>
+        <li><a href="development.html">Development</a></li>
+        <li><a href="index.html#support">Support</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

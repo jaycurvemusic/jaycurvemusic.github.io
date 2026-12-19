@@ -1,0 +1,107 @@
+[
+  {
+    "id": "r1-midi-sidechain",
+    "order": 1,
+    "title": "Live MIDI Reliability and Sidechain UI Fixes",
+    "status": "Testing",
+    "period": null,
+    "summary": "Two regressions were reproduced before being corrected: a fast MIDI key tap could leave a note sounding, and the compressor sidechain source menu could lose its selection.",
+    "technicalNotes": [
+      "The native event queue sorted same-sample Note Off before Note On. A release for a note started in the same callback is now deferred to the next callback. The WPF Device Rack no longer steals focus from a sidechain popup; changing the source updates the relevant card in place."
+    ],
+    "validation": "Native CTest 18/18 in both Debug and Release; core 1072/1073 with one known unrelated fixture failure; WPF 95/95; AddressSanitizer reported no findings.",
+    "knownLimitations": "Manual keyboard and sidechain listening acceptance is pending. A full native live-note queue remains a separate possible lost-Note-Off risk.",
+    "image": null,
+    "articleUrl": null
+  },
+  {
+    "id": "pdc-b",
+    "order": 2,
+    "title": "Sample-Accurate Track Delay Compensation",
+    "status": "Testing",
+    "period": null,
+    "summary": "The audio engine now aligns tracks with different native processing latencies, including tracks without effects.",
+    "technicalNotes": [
+      "After each track FX chain, the mixer applies the difference between the maximum chain latency and that track’s own latency. The prior latency-reporting snapshot was also corrected for concurrency and capacity issues."
+    ],
+    "validation": "Reported native CTest 18/18 in both configurations; 13 zero-latency golden hashes unchanged; WPF 94/94; core 1071/1072 with one known unrelated fixture failure; AddressSanitizer clean.",
+    "knownLimitations": "Adding or removing a latent effect during playback still needs smoother transitions. External sidechain key timing and some Panic edge cases remain open.",
+    "image": null,
+    "articleUrl": null
+  },
+  {
+    "id": "limiter",
+    "order": 3,
+    "title": "Forge Limiter and True Peak Processing",
+    "status": "Testing",
+    "period": null,
+    "summary": "A native stereo limiter with lookahead, true-peak mode and measured gain-reduction telemetry was added to the Forge FX chain.",
+    "technicalNotes": [
+      "The limiter reports processing latency and supports a 4× true-peak mode. Its meters distinguish measured audio telemetry from calculated displays."
+    ],
+    "validation": "Development-agent tests reported a maximum true-peak ceiling overshoot of +0.012 dB in a tested case.",
+    "knownLimitations": "Results are development measurements, not independently verified benchmarks. Final listening approval is pending.",
+    "image": null,
+    "articleUrl": null
+  },
+  {
+    "id": "compressor",
+    "order": 4,
+    "title": "Forge Compressor and External Sidechain",
+    "status": "Testing",
+    "period": null,
+    "summary": "Forge Compressor introduced native dynamics processing and cross-track sidechain control.",
+    "technicalNotes": [
+      "The detector can receive a pre-FX, pre-fader signal from another MIDI track. Gain-reduction telemetry comes from actual native DSP processing."
+    ],
+    "validation": "Development-agent native, managed and sidechain regression tests passed.",
+    "knownLimitations": "The source selection UI has since required a regression fix; manual confirmation is pending. More complex sidechain latency alignment remains planned.",
+    "image": null,
+    "articleUrl": null
+  },
+  {
+    "id": "forge-fx",
+    "order": 5,
+    "title": "Building the Forge FX Chain",
+    "status": "In Development",
+    "period": null,
+    "summary": "The native effects system now includes EQ, Chorus, Delay, Reverb, Compressor and Limiter.",
+    "technicalNotes": [
+      "The project uses ordered track effect chains, native processing and a WPF Device Rack. Effect interfaces and visual meters are being refined."
+    ],
+    "validation": "Automated DSP and UI tests are run in Debug and Release configurations.",
+    "knownLimitations": "Compact card layout, UI synchronization and extended listening/stress testing remain open.",
+    "image": null,
+    "articleUrl": null
+  },
+  {
+    "id": "instruments",
+    "order": 6,
+    "title": "Forge Instruments and MIDI Playback",
+    "status": "Implemented",
+    "period": null,
+    "summary": "Forge Synth, Forge Drum Sampler and Forge Drum Designer were integrated with the native MIDI playback engine.",
+    "technicalNotes": [
+      "A native C++ rendering path handles instrument playback, while the desktop application provides MIDI editing and instrument controls."
+    ],
+    "validation": "The components have undergone automated testing and hands-on development checks.",
+    "knownLimitations": "Forge Synth sound quality is still being evaluated; implemented does not mean final sound approval.",
+    "image": null,
+    "articleUrl": null
+  },
+  {
+    "id": "engine",
+    "order": 7,
+    "title": "Building a Native Audio Engine",
+    "status": "Implemented",
+    "period": null,
+    "summary": "Curved Forge established its own C++ audio engine with Windows WASAPI output and a C# / WPF control layer.",
+    "technicalNotes": [
+      "The architecture separates desktop UI/control logic from native audio processing and provides a foundation for multitrack mixing and Forge FX."
+    ],
+    "validation": "Native builds, C ABI smoke tests and regression suites are part of the development process.",
+    "knownLimitations": "Plugin hosting, expanded routing and further real-world stability testing remain future work.",
+    "image": null,
+    "articleUrl": null
+  }
+]
