@@ -1,105 +1,90 @@
 {
-  "entries": [
+  "schemaVersion": "1.0",
+  "type": "curved-sounds-development-update",
+  "language": "en",
+  "project": "Curved Forge",
+  "publisher": "Curved Sounds",
+  "publicAuthor": "Jay Curve",
+  "editorialPolicy": {
+    "historicalEntriesWithoutInventedDates": true,
+    "noReleaseDatePromises": true,
+    "futurePlanningPrecision": "quarter at most, only when actually decided",
+    "technicalClaimsMustBeEvidenceGrounded": true,
+    "noSuperlativesOrCompetitiveClaims": true,
+    "measurementsMustIdentifyMethodAndEnvironment": true
+  },
+  "updates": [
     {
-      "id": "live-midi-sidechain-fixes",
-      "order": 7,
-      "published": true,
-      "status": "completed",
-      "title": "Live MIDI Reliability and Sidechain UI Fixes",
-      "summary": "Two reproducible regressions were corrected: very fast MIDI key taps could leave notes sounding, and the compressor sidechain source menu could lose its selection.",
+      "id": "pdc-c-d",
+      "title": "Audio engine: latency compensation and sidechain alignment",
+      "status": "implemented-tested-owner-accepted-committed",
+      "body": "The native C++ audio engine now includes the completed PDC-C and PDC-D stages. PDC-C handles latency changes in effect chains, while PDC-D aligns external sidechain control signals with the audio reaching a compressor after latency-producing effects. Deterministic timing and regression tests passed in the tested configurations, followed by hands-on playback and stress testing.",
       "technicalDetails": [
-        "Same-callback Note On and Note Off ordering was corrected by deferring the affected release to the next audio callback.",
-        "The Device Rack no longer steals focus from the sidechain source popup. Selecting a source updates the relevant card without rebuilding unrelated effect cards."
+        "PDC-D key alignment is sample-exact in the reported deterministic test cases, with a small floating-point tolerance for one routing-change comparison.",
+        "Native CTest passed 18/18 in Debug and Release for the PDC-D checkpoint.",
+        "The PDC-D checkpoint was committed and pushed to develop/v2.0."
       ],
-      "validation": [
-        "Development-agent-reported native CTest: 18/18 in Debug and Release.",
-        "Development-agent-reported core tests: 1072/1073, with one pre-existing unrelated fixture failure; WPF: 95/95.",
-        "Jay Curve manually confirmed that external sidechain works, Device Rack no longer flickers, and MIDI notes no longer stick during testing."
+      "limitations": [
+        "Newly selected sidechain sources can have a brief initial period without earlier key history.",
+        "Simultaneous lookahead transitions in two upstream limiters are a documented edge case."
       ],
-      "knownLimitations": [
-        "A full native live-note event queue remains a separate potential lost-Note-Off risk requiring later hardening."
-      ]
+      "gitCommit": "e0d6f4d05ec1864d0635b92b06f0c2904b344dbb"
     },
     {
-      "id": "track-delay-compensation",
-      "order": 6,
-      "published": true,
-      "status": "testing",
-      "title": "Sample-Accurate Track Delay Compensation",
-      "summary": "The native mixer now aligns tracks with different processing latencies, including tracks without effects.",
+      "id": "device-rack",
+      "title": "Device Rack layout consistency",
+      "status": "implemented-tested-owner-visually-reviewed-uncommitted",
+      "body": "The Device Rack cards now use a consistent outer height across instrument, effect and Add FX cards. This addresses a recurring layout mismatch and preserves the existing compact visual language.",
+      "technicalDetails": ["Shared 340-DIP outer card height", "WPF tests passed 97/97 in Debug and Release at the time of the layout change."],
+      "limitations": ["A visible lower gap associated with the horizontal scrollbar area remains for final UI polish."],
+      "gitCommit": null
+    },
+    {
+      "id": "eq-spectrum",
+      "title": "Forge EQ: real-time spectrum analysis",
+      "status": "implemented-automated-tested-owner-visually-approved-uncommitted",
+      "body": "Forge EQ now displays a restrained real-time spectrum of the actual post-EQ audio behind its existing editable response curve. Analyzer and peak-hold controls are available in the inline and floating views. The two editors also synchronize parameter changes in both directions.",
       "technicalDetails": [
-        "After each track's FX chain, compensation applies the difference between the maximum chain latency and that track's own latency.",
-        "The earlier latency-reporting snapshot was corrected for concurrency and capacity safety."
+        "Spectrum analysis is performed outside the audio callback; the audio thread copies samples into preallocated buffers.",
+        "The implementation reports zero additional audio latency and zero audio-thread allocations in its tests.",
+        "Native CTest passed 18/18 and WPF tests 98/98 in Debug and Release.",
+        "Core tests passed 1076/1077; the known local Underground example fixture mismatch remains excluded from this work."
       ],
-      "validation": [
-        "Development-agent-reported native CTest: 18/18 in both configurations; 13 zero-latency golden hashes unchanged.",
-        "Development-agent-reported WPF: 94/94; core: 1071/1072 with one known unrelated fixture failure; AddressSanitizer reported no findings."
+      "limitations": [
+        "The spectrum currently has no labeled dB scale.",
+        "Analyzer and peak-hold preferences are not persisted across sessions.",
+        "Final listening and floating-editor interaction acceptance should not be inferred from screenshots alone."
       ],
-      "knownLimitations": [
-        "Dynamic latency transitions and external sidechain timing still require further refinement.",
-        "Manual acceptance of the complete PDC behavior remains separate from automated validation."
-      ]
-    },
-    {
-      "id": "true-peak-limiter",
-      "order": 5,
-      "published": true,
-      "status": "testing",
-      "title": "Forge Limiter and True Peak Processing",
-      "summary": "A native stereo limiter with lookahead, a 4x true-peak mode and measured gain-reduction telemetry was added.",
-      "technicalDetails": [
-        "The limiter reports its processing latency in samples for track alignment.",
-        "The compact device card displays input, output and gain-reduction measurements."
-      ],
-      "validation": ["Native and managed automated tests were reported as passing apart from a known unrelated fixture failure; practical operation was checked by Jay Curve."],
-      "knownLimitations": ["Final sound-quality approval and broader real-project stress testing remain open."]
-    },
-    {
-      "id": "external-sidechain-compression",
-      "order": 4,
-      "published": true,
-      "status": "testing",
-      "title": "Forge Compressor and External Sidechain",
-      "summary": "Forge Compressor adds native stereo dynamics processing and external cross-track sidechain detection.",
-      "technicalDetails": [
-        "The sidechain detector receives a source track's pre-FX, pre-fader signal.",
-        "The device includes a calculated compression curve and actual gain-reduction telemetry."
-      ],
-      "validation": ["Native, managed and AddressSanitizer checks were reported as passing, apart from a known unrelated fixture failure; Jay Curve confirmed external sidechain operation in the DAW."],
-      "knownLimitations": ["Sidechain timing with latent processors before the destination compressor requires further work."]
-    },
-    {
-      "id": "forge-fx-chain",
-      "order": 3,
-      "published": true,
-      "status": "testing",
-      "title": "Building the Forge FX Chain",
-      "summary": "The native effects framework and Device Rack support ordered EQ, Chorus, Delay, Reverb and dynamics processing.",
-      "technicalDetails": ["Effect order and parameters are managed as part of the project state.", "Real-time processing and effect lifetime safety are tested alongside the native mixer."],
-      "validation": ["Debug and Release regression tests have been run throughout development."],
-      "knownLimitations": ["Reverb spatial quality, graphical displays and compact Device Rack layout are still being refined."]
-    },
-    {
-      "id": "instruments-midi-playback",
-      "order": 2,
-      "published": true,
-      "status": "testing",
-      "title": "Forge Instruments and MIDI Playback",
-      "summary": "Forge Synth, Forge Drum Sampler and Forge Drum Designer form the built-in instrument foundation.",
-      "technicalDetails": ["Native MIDI scheduling drives instrument playback through the C++ audio engine.", "MIDI editing and multitrack playback are integrated into the desktop DAW."],
-      "validation": ["Instrument playback and MIDI editing have undergone automated and hands-on testing."],
-      "knownLimitations": ["Synth sound quality and performance continue to be evaluated against real music-production needs."]
-    },
-    {
-      "id": "native-audio-engine",
-      "order": 1,
-      "published": true,
-      "status": "completed",
-      "title": "Building a Native Audio Engine",
-      "summary": "Curved Forge uses a native C++ audio engine with Windows WASAPI output and a C# / WPF desktop interface.",
-      "technicalDetails": ["A native DSP layer handles MIDI-driven audio rendering, multitrack mixing and effect processing.", "The engine is accessed through a versioned C-compatible interface."],
-      "validation": ["Native Debug and Release builds, regression tests and targeted memory-safety checks are part of the development workflow."],
-      "knownLimitations": ["The audio engine remains under active development; VST3 and CLAP hosting are future work."]
+      "gitCommit": null
     }
-  ]
+  ],
+  "plannedNotCompleted": [
+    {
+      "title": "Forge Reverb and Forge Delay graphical displays",
+      "status": "planned-or-in-progress-not-verified",
+      "note": "Do not present as implemented until the coding agent reports completion and the owner has tested them."
+    },
+    {
+      "title": "Device Rack scrollbar-area polish",
+      "status": "planned"
+    },
+    {
+      "title": "CLAP and VST3 plugin hosting",
+      "status": "planned-not-implemented"
+    },
+    {
+      "title": "Audio Quality Benchmark Suite",
+      "status": "deferred-until-approaching-closed-beta",
+      "note": "Future internal, versioned, reproducible measurements of signal integrity, DSP quality, PDC, real-time performance and stability. Independent laboratory review only if project revenue later supports it."
+    }
+  ],
+  "websiteInstructions": {
+    "integrateIntoExistingJournal": true,
+    "preserveExistingEntryIdsAndSchemaWherePossible": true,
+    "doNotReplaceEntireJournal": true,
+    "audioEngineSection": "Update PDC descriptions and distinguish reported offline measurements from device-level WASAPI measurements.",
+    "effectsSection": "Update EQ spectrum and layout work; do not claim Reverb or Delay graphs are finished.",
+    "developmentSection": "Show accepted milestones without invented historical dates or future release commitments.",
+    "aboutSection": "Use Jay Curve, never the owner's personal name."
+  }
 }
