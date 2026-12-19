@@ -1,90 +1,361 @@
 {
   "schemaVersion": "1.0",
-  "type": "curved-sounds-development-update",
+  "documentType": "development-journal",
+  "site": "Curved Sounds",
+  "product": "Curved Forge",
   "language": "en",
-  "project": "Curved Forge",
-  "publisher": "Curved Sounds",
   "publicAuthor": "Jay Curve",
-  "editorialPolicy": {
-    "historicalEntriesWithoutInventedDates": true,
-    "noReleaseDatePromises": true,
-    "futurePlanningPrecision": "quarter at most, only when actually decided",
-    "technicalClaimsMustBeEvidenceGrounded": true,
-    "noSuperlativesOrCompetitiveClaims": true,
-    "measurementsMustIdentifyMethodAndEnvironment": true
+  "editorialNotes": {
+    "historicalDates": "Not supplied; do not invent dates or present entries as a dated chronology.",
+    "releaseDates": "No public release date is promised.",
+    "statusPolicy": "Keep implemented, automated-tested, owner-accepted, committed and planned work distinct.",
+    "measurements": "Label offline benchmarks as offline, identify hardware and test configuration; do not claim laboratory verification.",
+    "tone": "Restrained, technically credible, no superlatives or competitive claims.",
+    "schemaCompatibility": "Standalone recovery dataset. Adapt to the website’s existing journal schema before replacing its file; preserve existing valid entries."
   },
-  "updates": [
+  "latestApprovedCheckpoint": {
+    "branch": "develop/v2.0",
+    "commit": "7fad4b2e87a9c432183b2d27e95cc0ba4347736f",
+    "scope": "FX UI and analyzer stabilization"
+  },
+  "entries": [
     {
-      "id": "pdc-c-d",
-      "title": "Audio engine: latency compensation and sidechain alignment",
-      "status": "implemented-tested-owner-accepted-committed",
-      "body": "The native C++ audio engine now includes the completed PDC-C and PDC-D stages. PDC-C handles latency changes in effect chains, while PDC-D aligns external sidechain control signals with the audio reaching a compressor after latency-producing effects. Deterministic timing and regression tests passed in the tested configurations, followed by hands-on playback and stress testing.",
-      "technicalDetails": [
-        "PDC-D key alignment is sample-exact in the reported deterministic test cases, with a small floating-point tolerance for one routing-change comparison.",
-        "Native CTest passed 18/18 in Debug and Release for the PDC-D checkpoint.",
-        "The PDC-D checkpoint was committed and pushed to develop/v2.0."
-      ],
-      "limitations": [
-        "Newly selected sidechain sources can have a brief initial period without earlier key history.",
-        "Simultaneous lookahead transitions in two upstream limiters are a documented edge case."
-      ],
-      "gitCommit": "e0d6f4d05ec1864d0635b92b06f0c2904b344dbb"
+      "id": "foundation",
+      "title": "An independent music-making workspace",
+      "category": "Project",
+      "status": "implemented",
+      "summary": "Curved Forge is an independently developed DAW with a restrained, consistent interface, arrangement timeline, Piano Roll, mixer and a native C++ audio engine. The application is developed with practical music-making and listening as its primary reference points.",
+      "details": [
+        "Windows application with WPF interface and native C++ processing.",
+        "A dark, understated interface with clear controls and informative visualizations.",
+        "The visual design is deliberately consistent across built-in devices."
+      ]
     },
     {
-      "id": "device-rack",
-      "title": "Device Rack layout consistency",
-      "status": "implemented-tested-owner-visually-reviewed-uncommitted",
-      "body": "The Device Rack cards now use a consistent outer height across instrument, effect and Add FX cards. This addresses a recurring layout mismatch and preserves the existing compact visual language.",
-      "technicalDetails": ["Shared 340-DIP outer card height", "WPF tests passed 97/97 in Debug and Release at the time of the layout change."],
-      "limitations": ["A visible lower gap associated with the horizontal scrollbar area remains for final UI polish."],
-      "gitCommit": null
+      "id": "midi-editing",
+      "title": "MIDI arrangement and editing",
+      "category": "Composition",
+      "status": "implemented-and-tested",
+      "summary": "The arrangement and Piano Roll support editable MIDI clips, note and velocity editing, scale-aware editing controls and drum-oriented MIDI lanes.",
+      "details": [
+        "Timeline navigation, clip workflows, transport and loop controls.",
+        "Root and scale selection with independent Scale Fold and Snap to Scale controls.",
+        "Dedicated drum lanes for loaded pads and a velocity editor."
+      ],
+      "limitations": [
+        "Some advanced recording, harmony and arrangement workflows remain on the roadmap."
+      ]
+    },
+    {
+      "id": "mixer",
+      "title": "Mixer and track processing",
+      "category": "Audio engine",
+      "status": "implemented-and-tested",
+      "summary": "The mixer provides track volume, pan, mute, solo and signal meters, with native effect chains and routing used by the audio engine.",
+      "details": [
+        "Native effect processing integrated with the mixer.",
+        "Sidechain control for the native compressor."
+      ],
+      "limitations": [
+        "Audio track features and external plugin hosting remain under development."
+      ]
+    },
+    {
+      "id": "native-instruments",
+      "title": "Native instruments",
+      "category": "Instruments",
+      "status": "implemented-iterating",
+      "summary": "Curved Forge includes Forge Synth, Forge Drum Sampler and Forge Drum Designer. These are existing instruments being improved, not planned replacements.",
+      "details": [
+        "Forge Synth: two oscillators, filter, envelopes, LFO and presets.",
+        "Forge Drum Sampler: 16 sample pads with per-pad controls.",
+        "Forge Drum Designer: synthesized drum sounds with waveform and envelope displays, preview and WAV export."
+      ],
+      "limitations": [
+        "Instrument sound quality and presets remain subject to listening-led refinement."
+      ]
+    },
+    {
+      "id": "native-fx",
+      "title": "Native effects",
+      "category": "Effects",
+      "status": "implemented-and-tested",
+      "summary": "The native effect set includes Forge EQ, Chorus, Delay, Reverb, Compressor and Limiter, integrated into a common Device Rack.",
+      "details": [
+        "Consistent effect controls and card presentation.",
+        "Graphical displays focus on conveying useful parameter or signal information."
+      ],
+      "limitations": [
+        "Do not imply that every possible DSP setting has been independently certified."
+      ]
+    },
+    {
+      "id": "pdc-c",
+      "title": "Latency compensation during effect changes",
+      "category": "Audio engine",
+      "status": "implemented-tested-owner-accepted-committed",
+      "summary": "PDC-C extended latency compensation to handle supported effect insertion, removal and lookahead changes while audio is playing.",
+      "details": [
+        "Native CTest passed 18/18 in Debug and Release at the approved checkpoint.",
+        "The developer performed hands-on playback and stress tests without reporting audible problems."
+      ],
+      "limitations": [
+        "Certain complex effect-transition edge cases remain documented."
+      ],
+      "checkpoint": "a63fa9676ba7198c88d6d2b1081a7d371ea2c687"
+    },
+    {
+      "id": "pdc-d",
+      "title": "Sidechain latency alignment",
+      "category": "Audio engine",
+      "status": "implemented-tested-owner-accepted-committed",
+      "summary": "PDC-D aligns the external sidechain key with the audio reaching a compressor after latency-producing effects in its destination chain.",
+      "details": [
+        "Deterministic tests reported sample-exact alignment for the tested static configurations.",
+        "Native CTest passed 18/18 in both configurations.",
+        "Hands-on sidechain testing was accepted by the developer."
+      ],
+      "limitations": [
+        "A newly selected sidechain source may initially lack earlier key history.",
+        "Simultaneous lookahead transitions in multiple upstream limiters remain a documented edge case."
+      ],
+      "checkpoint": "e0d6f4d05ec1864d0635b92b06f0c2904b344dbb"
     },
     {
       "id": "eq-spectrum",
-      "title": "Forge EQ: real-time spectrum analysis",
-      "status": "implemented-automated-tested-owner-visually-approved-uncommitted",
-      "body": "Forge EQ now displays a restrained real-time spectrum of the actual post-EQ audio behind its existing editable response curve. Analyzer and peak-hold controls are available in the inline and floating views. The two editors also synchronize parameter changes in both directions.",
-      "technicalDetails": [
-        "Spectrum analysis is performed outside the audio callback; the audio thread copies samples into preallocated buffers.",
-        "The implementation reports zero additional audio latency and zero audio-thread allocations in its tests.",
-        "Native CTest passed 18/18 and WPF tests 98/98 in Debug and Release.",
-        "Core tests passed 1076/1077; the known local Underground example fixture mismatch remains excluded from this work."
+      "title": "Forge EQ real-time spectrum analyzer",
+      "category": "Effects",
+      "status": "implemented-tested-owner-accepted-committed",
+      "summary": "Forge EQ combines an editable response curve with a real-time spectrum display of the actual post-EQ signal.",
+      "details": [
+        "Per-instance audio telemetry and optional peak hold.",
+        "FFT analysis is performed outside the audio callback.",
+        "Inline and floating EQ editors synchronize their parameter changes.",
+        "The developer reviewed and approved the visual result."
       ],
       "limitations": [
-        "The spectrum currently has no labeled dB scale.",
-        "Analyzer and peak-hold preferences are not persisted across sessions.",
-        "Final listening and floating-editor interaction acceptance should not be inferred from screenshots alone."
+        "The spectrum is measured audio; the EQ response curve is calculated.",
+        "Spectrum level labels and persistence of analyzer display preferences remain possible future refinements."
       ],
-      "gitCommit": null
-    }
-  ],
-  "plannedNotCompleted": [
-    {
-      "title": "Forge Reverb and Forge Delay graphical displays",
-      "status": "planned-or-in-progress-not-verified",
-      "note": "Do not present as implemented until the coding agent reports completion and the owner has tested them."
+      "checkpoint": "7fad4b2e87a9c432183b2d27e95cc0ba4347736f"
     },
     {
-      "title": "Device Rack scrollbar-area polish",
-      "status": "planned"
+      "id": "delay-display",
+      "title": "Forge Delay repeat visualization",
+      "category": "Effects",
+      "status": "implemented-tested-owner-accepted-committed",
+      "summary": "Forge Delay displays a calculated view of repeat timing, relative levels and left/right routing, with a larger graph above the controls.",
+      "details": [
+        "Feedback, stereo and ping-pong behavior are represented using the implemented delay model.",
+        "Tempo-aware display and controls.",
+        "Visual layout was reviewed and accepted by the developer."
+      ],
+      "limitations": [
+        "This is a parameter-based model, not live measured audio telemetry."
+      ],
+      "checkpoint": "7fad4b2e87a9c432183b2d27e95cc0ba4347736f"
     },
     {
-      "title": "CLAP and VST3 plugin hosting",
-      "status": "planned-not-implemented"
+      "id": "reverb-display",
+      "title": "Forge Reverb decay visualization",
+      "category": "Effects",
+      "status": "implemented-tested-owner-accepted-committed",
+      "summary": "Forge Reverb includes a larger calculated decay display above its controls, illustrating pre-delay, decay and high-frequency damping.",
+      "details": [
+        "Room, Hall and Plate modes remain available.",
+        "The graph and control layout were reviewed and accepted by the developer."
+      ],
+      "limitations": [
+        "The graph is illustrative, not a measured impulse response; its simplified preview is not mode-specific."
+      ],
+      "checkpoint": "7fad4b2e87a9c432183b2d27e95cc0ba4347736f"
     },
     {
+      "id": "dynamics-displays",
+      "title": "Compressor and Limiter visual feedback",
+      "category": "Effects",
+      "status": "implemented-and-tested",
+      "summary": "Forge Compressor provides a calculated compression curve and gain-reduction feedback. Forge Limiter provides input, output and gain-reduction meters and lookahead controls.",
+      "details": [
+        "Visual indicators are integrated into the shared FX interface."
+      ],
+      "limitations": [
+        "Calculated curves should not be confused with measured audio telemetry."
+      ]
+    },
+    {
+      "id": "device-rack",
+      "title": "Device Rack consistency",
+      "category": "Interface",
+      "status": "implemented-tested-owner-accepted-committed",
+      "summary": "The Device Rack uses aligned instrument and effect cards, consistent sizing and common controls.",
+      "details": [
+        "Shared 340-DIP outer card height.",
+        "Existing Add FX and horizontal navigation remain part of the rack.",
+        "The developer visually accepted the updated effect layouts."
+      ],
+      "limitations": [
+        "Minor space around the horizontal scrollbar remains for later UI polish."
+      ],
+      "checkpoint": "7fad4b2e87a9c432183b2d27e95cc0ba4347736f"
+    },
+    {
+      "id": "info-bar",
+      "title": "Centralized contextual help",
+      "category": "Interface",
+      "status": "implemented-tested-owner-accepted-committed",
+      "summary": "Contextual mouseover descriptions are routed to the fixed Info Bar instead of opening redundant tooltips beside the pointer.",
+      "details": [
+        "Coverage includes Device Rack and relevant floating editors.",
+        "WPF regression tests passed 100/100 in Debug and Release at the FX checkpoint."
+      ],
+      "limitations": [
+        "Floating editors still use the main window Info Bar, which may be obscured by another window."
+      ],
+      "checkpoint": "7fad4b2e87a9c432183b2d27e95cc0ba4347736f"
+    },
+    {
+      "id": "fx-checkpoint",
+      "title": "FX interface stabilization checkpoint",
+      "category": "Development",
+      "status": "committed",
+      "summary": "The approved FX work, including EQ spectrum analysis, Reverb and Delay previews, rack layout and Info Bar routing, was committed and pushed to the development branch.",
+      "details": [
+        "30 FX-related files included.",
+        "Native CTest: 18/18; WPF: 100/100 in Debug and Release.",
+        "Core: 1076/1077 in the local working tree; the remaining failure is associated with an unrelated modified Underground example fixture.",
+        "Unrelated research and example files were excluded."
+      ],
+      "limitations": [
+        "The local fixture failure is not evidence of a failure in the committed FX feature set."
+      ],
+      "checkpoint": "7fad4b2e87a9c432183b2d27e95cc0ba4347736f"
+    },
+    {
+      "id": "quality-principles",
+      "title": "Quality-led development",
+      "category": "Engineering",
+      "status": "ongoing-practice",
+      "summary": "Development emphasizes sound quality, predictable audio behavior, clear workflows and a consistent, understated Hi-Fi-inspired interface over feature counts or decorative effects.",
+      "details": [
+        "Automated tests and engineering measurements are paired with practical listening.",
+        "Performance results are described with their test environment and limitations.",
+        "The developer prefers fewer well-developed instruments and effects to a large unfinished collection."
+      ]
+    },
+    {
+      "id": "plugin-hosting",
+      "title": "External plugin hosting",
+      "category": "Roadmap",
+      "status": "planned-not-implemented",
+      "summary": "CLAP hosting is a planned first step toward external instrument and effect support, with VST3 to follow through a shared host architecture.",
+      "details": [
+        "Initial compatibility targets include the developer’s existing third-party instruments where the required formats are available."
+      ],
+      "limitations": [
+        "No claim of working CLAP or VST3 hosting should appear on the public website yet."
+      ]
+    },
+    {
+      "id": "harmony-midi",
+      "title": "Harmony and composition tools",
+      "category": "Roadmap",
+      "status": "planned-not-implemented",
+      "summary": "A Chord Track, chord-selection tools, Harmony Master and per-track Follow Chords behavior are planned as editable MIDI composition workflows.",
+      "details": [
+        "A Piano Roll chord-drawing workflow and later MIDI generation tools are also planned."
+      ],
+      "limitations": [
+        "Do not present these as already shipped."
+      ]
+    },
+    {
+      "id": "audio-quality-suite",
       "title": "Audio Quality Benchmark Suite",
+      "category": "Roadmap",
       "status": "deferred-until-approaching-closed-beta",
-      "note": "Future internal, versioned, reproducible measurements of signal integrity, DSP quality, PDC, real-time performance and stability. Independent laboratory review only if project revenue later supports it."
+      "summary": "A permanent benchmark suite is planned for a later stage to measure signal integrity, DSP behavior, PDC timing, real-time performance and stability against versioned baselines.",
+      "details": [
+        "Results would record Git revision, test conditions, raw measurements and limitations.",
+        "Independent testing is optional and would only be funded if the product later earns sufficient revenue."
+      ],
+      "limitations": [
+        "Not implemented; no independent certification or laboratory measurements exist."
+      ]
+    },
+    {
+      "id": "ambient-flow",
+      "title": "Generative ambient MIDI concept",
+      "category": "Future exploration",
+      "status": "deferred-concept",
+      "summary": "Forge Ambient Flow is a future concept for generative, editable ambient MIDI, separate from the current core development.",
+      "limitations": [
+        "Not implemented and not a release commitment."
+      ]
     }
   ],
-  "websiteInstructions": {
-    "integrateIntoExistingJournal": true,
-    "preserveExistingEntryIdsAndSchemaWherePossible": true,
-    "doNotReplaceEntireJournal": true,
-    "audioEngineSection": "Update PDC descriptions and distinguish reported offline measurements from device-level WASAPI measurements.",
-    "effectsSection": "Update EQ spectrum and layout work; do not claim Reverb or Delay graphs are finished.",
-    "developmentSection": "Show accepted milestones without invented historical dates or future release commitments.",
-    "aboutSection": "Use Jay Curve, never the owner's personal name."
-  }
+  "screenshotGallery": [
+    {
+      "file": "Forge_pianoroll_arrangement.png",
+      "title": "Arrangement & Piano Roll",
+      "description": "MIDI arrangement, note editing, velocity and timing in a shared composition workspace."
+    },
+    {
+      "file": "Forge_drum_roll.png",
+      "title": "Drum MIDI Editing",
+      "description": "Named drum lanes and a dedicated velocity editor for MIDI patterns."
+    },
+    {
+      "file": "Forge_synth.png",
+      "title": "Forge Synth",
+      "description": "Two oscillators, filter, envelopes and LFO controls in the native synthesizer."
+    },
+    {
+      "file": "Forge_drum_designer.png",
+      "title": "Forge Drum Designer",
+      "description": "Drum synthesis with waveform and envelope displays, preview and WAV export."
+    },
+    {
+      "file": "Forge_drum_sampler.png",
+      "title": "Forge Drum Sampler",
+      "description": "A 16-pad sampler with individual sample assignments and controls."
+    },
+    {
+      "file": "Forge_eq.png",
+      "title": "Forge EQ",
+      "description": "Editable response curve with real-time post-EQ spectrum analysis."
+    },
+    {
+      "file": "Forge_compressor.png",
+      "title": "Forge Compressor",
+      "description": "Dynamics controls, sidechain selection and compression visualization."
+    },
+    {
+      "file": "Forge_limiter.png",
+      "title": "Forge Limiter",
+      "description": "Level and gain-reduction meters with lookahead and limiting controls."
+    },
+    {
+      "file": "Forge_delay.png",
+      "title": "Forge Delay",
+      "description": "Calculated repeat timing, feedback and stereo-routing display."
+    },
+    {
+      "file": "Forge_reverb.png",
+      "title": "Forge Reverb",
+      "description": "Calculated decay, pre-delay and damping visualization."
+    },
+    {
+      "file": "Forge_mixer.png",
+      "title": "Mixer",
+      "description": "Track level, pan, mute, solo and signal metering."
+    }
+  ],
+  "integrationGuidance": [
+    "Back up the existing journal.json before replacement.",
+    "Inspect the website’s actual schema and map entries to it; do not blindly overwrite an incompatible format.",
+    "Preserve existing verified historical entries and stable IDs, and deduplicate by topic.",
+    "Do not invent dates or change planned work to completed.",
+    "Validate JSON and run the website build before publishing."
+  ]
 }
