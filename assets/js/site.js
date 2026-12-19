@@ -2,11 +2,20 @@
  * 1. Accessible mobile navigation toggle.
  * 2. Development Journal loader from data/journal.json:
  *    - Safe DOM construction only (no innerHTML).
- *    - Supports undated historical entries, optional YYYY-MM-DD dates,
- *      and optional quarter labels (e.g. "Q4 2026").
- *    - Supports published/unpublished status flags and explicit editorial
- *      ordering ("order", ascending), falling back to newest date/quarter.
- *    - Skips unpublished drafts and malformed entries gracefully.
+ *    - Supports both top-level JSON arrays ([...]) and { "entries": [...] }.
+ *    - Strips optional UTF-8 BOM before JSON parsing.
+ *    - Supports undated entries, optional YYYY-MM-DD dates, and optional
+ *      quarter labels (e.g. "Q4 2026").
+ *    - Hides entries explicitly marked unpublished/draft/hidden/private/archived;
+ *      shows published entries (and entries without an opt-out flag).
+ *    - Supports both field naming variants:
+ *        technicalDetails / technicalNotes (array or string)
+ *        validationResults / validation (array or string)
+ *        knownLimitations (array or string)
+ *        screenshot / image
+ *        url / articleUrl
+ *    - Supports explicit editorial ordering ("order", ascending), falling back
+ *      to newest date/quarter.
  *    - Supports optional authentic screenshots with a simple enlarged view.
  *    - Preserves static fallback HTML without console errors if unavailable.
  */
@@ -144,8 +153,11 @@
       return false;
     }
 
+    var hasExplicitFlag = false;
     var pubSignal = false;
+
     if (raw.published === true) {
+      hasExplicitFlag = true;
       pubSignal = true;
     } else if (typeof raw.published === "string") {
       var pubStr = raw.published.trim().toLowerCase();
@@ -153,6 +165,7 @@
         return false;
       }
       if (publicTokens[pubStr]) {
+        hasExplicitFlag = true;
         pubSignal = true;
       }
     }
@@ -165,20 +178,26 @@
           return false;
         }
         if (publicTokens[tok]) {
+          hasExplicitFlag = true;
           pubSignal = true;
         }
       }
     }
 
-    // Backwards compatibility if publication state was put into raw.status
-    if (!pubSignal && typeof raw.status === "string") {
+    if (typeof raw.status === "string") {
       var statusTok = raw.status.trim().toLowerCase();
       if (hiddenTokens[statusTok]) {
         return false;
       }
       if (statusTok === "published") {
+        hasExplicitFlag = true;
         pubSignal = true;
       }
+    }
+
+    // If an entry carries no explicit publication flag, display it unless opted out
+    if (!hasExplicitFlag) {
+      return true;
     }
 
     return pubSignal;
@@ -222,7 +241,11 @@
     return /^https?:\/\//i.test(url);
   }
 
-  function normalizeStringArray(value) {
+  function normalizeTextOrArray(value) {
+    if (typeof value === "string") {
+      var single = value.trim();
+      return single ? [single] : [];
+    }
     if (!Array.isArray(value)) {
       return [];
     }
@@ -236,6 +259,11 @@
       }
     }
     return result;
+  }
+
+  function firstNonEmptyList(primary, fallback) {
+    var a = normalizeTextOrArray(primary);
+    return a.length > 0 ? a : normalizeTextOrArray(fallback);
   }
 
   function normalizeMeasurements(value) {
@@ -259,18 +287,25 @@
   }
 
   function normalizeScreenshot(entry) {
+    var media = entry.screenshot !== undefined && entry.screenshot !== null
+      ? entry.screenshot
+      : entry.image;
     var src = "";
     var alt = "";
     var caption = "";
 
-    if (typeof entry.screenshot === "string") {
-      src = entry.screenshot.trim();
-      alt = typeof entry.screenshotAlt === "string" ? entry.screenshotAlt.trim() : "";
-      caption = typeof entry.screenshotCaption === "string" ? entry.screenshotCaption.trim() : "";
-    } else if (isPlainObject(entry.screenshot)) {
-      src = typeof entry.screenshot.src === "string" ? entry.screenshot.src.trim() : "";
-      alt = typeof entry.screenshot.alt === "string" ? entry.screenshot.alt.trim() : "";
-      caption = typeof entry.screenshot.caption === "string" ? entry.screenshot.caption.trim() : "";
+    if (typeof media === "string") {
+      src = media.trim();
+      alt = typeof entry.screenshotAlt === "string"
+        ? entry.screenshotAlt.trim()
+        : (typeof entry.imageAlt === "string" ? entry.imageAlt.trim() : "");
+      caption = typeof entry.screenshotCaption === "string"
+        ? entry.screenshotCaption.trim()
+        : (typeof entry.imageCaption === "string" ? entry.imageCaption.trim() : "");
+    } else if (isPlainObject(media)) {
+      src = typeof media.src === "string" ? media.src.trim() : "";
+      alt = typeof media.alt === "string" ? media.alt.trim() : "";
+      caption = typeof media.caption === "string" ? media.caption.trim() : "";
     } else {
       return null;
     }
@@ -327,7 +362,10 @@
 
     var summary = typeof raw.summary === "string" ? raw.summary.trim() : "";
     var validationNote = typeof raw.validationNote === "string" ? raw.validationNote.trim() : "";
-    var url = typeof raw.url === "string" && isSafeUrl(raw.url.trim()) ? raw.url.trim() : "";
+    var rawUrl = typeof raw.url === "string" && raw.url.trim()
+      ? raw.url.trim()
+      : (typeof raw.articleUrl === "string" ? raw.articleUrl.trim() : "");
+    var url = rawUrl && isSafeUrl(rawUrl) ? rawUrl : "";
 
     return {
       id: typeof raw.id === "string" ? raw.id.trim() : "",
@@ -338,16 +376,19 @@
       title: title,
       status: devStatus,
       summary: summary,
-      technicalDetails: normalizeStringArray(raw.technicalDetails),
-      validationResults: normalizeStringArray(raw.validationResults),
+      technicalDetails: firstNonEmptyList(raw.technicalDetails, raw.technicalNotes),
+      validationResults: firstNonEmptyList(raw.validationResults, raw.validation),
       validationNote: validationNote,
-      knownLimitations: normalizeStringArray(raw.knownLimitations),
+      knownLimitations: normalizeTextOrArray(raw.knownLimitations),
       measurements: normalizeMeasurements(raw.measurements),
       screenshot: normalizeScreenshot({
         title: title,
         screenshot: raw.screenshot,
         screenshotAlt: raw.screenshotAlt,
-        screenshotCaption: raw.screenshotCaption
+        screenshotCaption: raw.screenshotCaption,
+        image: raw.image,
+        imageAlt: raw.imageAlt,
+        imageCaption: raw.imageCaption
       }),
       url: url
     };
@@ -631,13 +672,17 @@
       if (!rawText) {
         return;
       }
+      var cleanText = rawText.replace(/^\uFEFF/, "");
       var data;
       try {
-        data = JSON.parse(rawText);
+        data = JSON.parse(cleanText);
       } catch (_parseErr) {
         return;
       }
-      if (isPlainObject(data) && Array.isArray(data.entries)) {
+      // Accept both top-level array ([...]) and { "entries": [...] }
+      if (Array.isArray(data)) {
+        renderEntries(data);
+      } else if (isPlainObject(data) && Array.isArray(data.entries)) {
         renderEntries(data.entries);
       }
     })
