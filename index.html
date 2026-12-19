@@ -103,7 +103,7 @@
             <p>At the core of Curved Forge is a native C++ audio engine using Windows WASAPI for audio output.</p>
             <p>The engine handles MIDI-driven instruments, multitrack processing and native DSP effects.</p>
             <p>Its development includes automated regression testing, memory-safety testing, latency analysis and performance measurements.</p>
-            <p>Technical work is ongoing, including delay compensation and preparation for future plugin hosting.</p>
+            <p>Latency reporting (PDC-A) and native track delay compensation (PDC-B) are implemented. Technical work continues on dynamic latency transitions and preparation for future plugin hosting.</p>
 
             <div class="action-row">
               <a class="text-link" href="audio-engine.html">Audio Engine Details <span aria-hidden="true">&rarr;</span></a>
@@ -118,7 +118,7 @@
               <li>Multitrack mixing</li>
               <li>Native Forge FX processing</li>
               <li>External compressor sidechain</li>
-              <li>Latency reporting</li>
+              <li>Latency reporting (PDC-A) and native track delay compensation (PDC-B)</li>
               <li>Debug and Release validation</li>
             </ul>
           </div>
@@ -143,16 +143,17 @@
               <li>Forge Drum Designer</li>
               <li>Multitrack mixer</li>
               <li>Native Forge FX infrastructure</li>
+              <li>Latency reporting (PDC-A) and native track delay compensation (PDC-B)</li>
             </ul>
           </div>
 
           <div class="status-col status-col--active">
-            <h3>In Development / Testing</h3>
+            <h3>Testing</h3>
             <ul class="plain-list">
-              <li>Forge FX quality improvements</li>
-              <li>Audio engine latency compensation</li>
-              <li>DSP performance and stability</li>
-              <li>User interface refinement</li>
+              <li>Dynamic latency transitions</li>
+              <li>External sidechain timing</li>
+              <li>Forge Synth sound quality evaluation</li>
+              <li>DSP performance, stability and UI refinement</li>
             </ul>
           </div>
 
@@ -168,22 +169,22 @@
       </div>
     </section>
 
-    <!-- Development Notes (Journal) -->
-    <section class="section section-compact" id="development-notes" aria-labelledby="dev-notes-heading">
+    <!-- Development Journal -->
+    <section class="section section-compact" id="development-journal" aria-labelledby="dev-journal-heading">
       <div class="container">
         <span class="section-label">Journal</span>
-        <h2 id="dev-notes-heading">Development Notes</h2>
+        <h2 id="dev-journal-heading">Development Journal</h2>
         <p>Curved Forge is developed incrementally, with attention to technical quality and real-world music production.</p>
-        <p>Development notes will document selected milestones, engineering decisions, improvements and testing results.</p>
+        <p>Development entries document technical milestones, engineering decisions, testing results and known limitations.</p>
 
         <div class="journal-list" id="journal-entries" data-source="data/journal.json" data-limit="3">
           <div class="journal-empty">
-            No development notes have been published yet. Future entries will appear here as milestones, technical notes and testing updates are documented.
+            No journal entries have been published yet.
           </div>
         </div>
 
         <div class="action-row">
-          <a class="text-link" href="development.html">View Development Page <span aria-hidden="true">&rarr;</span></a>
+          <a class="text-link" href="development.html#development-journal">View Development Journal <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>
@@ -194,7 +195,7 @@
         <span class="section-label">Project Background</span>
         <h2 id="about-heading">About Curved Sounds</h2>
         <p>Curved Sounds is an independent music software and creative project by Jay Curve, an ambient music artist with a strong interest in sound design, music production and software development.</p>
-        <p>The project grew from experimenting with music theory tools and MIDI generation into the development of Curved Forge, a complete digital audio workstation.</p>
+        <p>The project grew from experimenting with music theory tools and MIDI generation into the development of Curved Forge, a digital audio workstation.</p>
         <p>Curved Forge is being developed with its own native audio engine, interface and production workflow.</p>
         <p>The focus is not on producing the longest possible feature list or recreating another manufacturer's software. Instead, the aim is to build a practical, reliable and thoughtfully designed environment for making music.</p>
         <p>Development is iterative, combining software engineering, testing, musical experimentation and hands-on evaluation.</p>
