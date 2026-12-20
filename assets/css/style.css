@@ -1016,4 +1016,11 @@ code {
   .lightbox-img {
     max-height: calc(100vh - 5.5rem);
   }
+  .brand-logo {
+  width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  vertical-align: middle;
+  opacity: 0.9;
+}
 }
