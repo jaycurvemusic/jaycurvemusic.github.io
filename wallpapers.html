@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallpapers — Curved Sounds</title>
+  <meta name="description" content="Download minimalist 16:9 desktop wallpapers featuring the Curved Sounds logo.">
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .wallpaper-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .wallpaper-card {
+      margin: 0;
+      background: #141920;
+      border: 1px solid #262e39;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wallpaper-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: #0b0e13;
+      cursor: zoom-in;
+    }
+
+    .wallpaper-trigger:focus-visible {
+      outline: 2px solid #52a8a4;
+      outline-offset: -2px;
+    }
+
+    .wallpaper-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .wallpaper-meta {
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .wallpaper-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .wallpaper-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #e6edf3;
+    }
+
+    .wallpaper-res {
+      font-size: 0.78rem;
+      color: #9ba7b4;
+      white-space: nowrap;
+    }
+
+    .wallpaper-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: #9ba7b4;
+      flex: 1;
+    }
+
+    .wallpaper-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding-top: 0.25rem;
+    }
+
+    .wp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid #303946;
+      background: #1a212b;
+      color: #e6edf3;
+    }
+
+    .wp-btn:hover {
+      border-color: #52a8a4;
+    }
+
+    .wp-btn:focus-visible {
+      outline: 2px solid #52a8a4;
+      outline-offset: 2px;
+    }
+
+    .wp-btn--primary {
+      background: #52a8a4;
+      border-color: #52a8a4;
+      color: #0b0e13;
+    }
+
+    .wp-btn--primary:hover {
+      background: #61b8b4;
+      border-color: #61b8b4;
+    }
+
+    /* Lightbox */
+    body.wp-lightbox-open {
+      overflow: hidden;
+    }
+
+    .wp-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(8, 11, 15, 0.94);
+    }
+
+    .wp-lightbox[hidden] {
+      display: none;
+    }
+
+    .wp-lightbox-dialog {
+      width: 100%;
+      max-width: 1320px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .wp-lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .wp-lightbox-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e6edf3;
+    }
+
+    .wp-lightbox-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .wp-lightbox-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      overflow: auto;
+      background: #0b0e13;
+      border: 1px solid #262e39;
+      border-radius: 6px;
+    }
+
+    .wp-lightbox-img {
+      display: block;
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+    }
+
+    .wp-lightbox-caption {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: #9ba7b4;
+    }
+
+    @media (max-width: 780px) {
+      .wallpaper-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wp-lightbox-bar {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        CURVED SOUNDS
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        Menu
+      </button>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="curved-forge.html">Curved Forge</a></li>
+          <li><a href="audio-engine.html">Audio Engine</a></li>
+          <li><a href="development.html">Development</a></li>
+          <li><a href="wallpapers.html" aria-current="page">Wallpapers</a></li>
+          <li><a href="index.html#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section section-hero" aria-labelledby="wp-page-heading">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <span aria-current="page">Wallpapers</span>
+        </nav>
+
+        <span class="section-label">Desktop Art</span>
+        <h1 id="wp-page-heading">Wallpapers</h1>
+        <p class="lead">Minimalist 16:9 desktop wallpapers featuring the Curved Sounds logo.</p>
+        <p>Dark charcoal backgrounds paired with muted turquoise and subtle amber-orange accents, designed to stay calm and readable behind studio windows and icons.</p>
+      </div>
+    </section>
+
+    <section class="section section-compact section-no-border" aria-label="Wallpaper gallery">
+      <div class="container">
+        <div class="wallpaper-grid">
+          <!-- Wallpaper 1 -->
+          <figure class="wallpaper-card">
+            <button class="wallpaper-trigger" type="button" data-src="assets/img/Curved-Sounds-wallpaper-1.jpeg" data-title="Wave Grid &amp; Haze" data-caption="Atmospheric dark background with subtle frequency grid, layered sound waves and warm amber highlights around the Curved Sounds logo.">
+              <img class="wallpaper-img" src="assets/img/Curved-Sounds-wallpaper-1.jpeg" alt="Curved Sounds wallpaper with wave grid and dark atmospheric haze" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="wallpaper-meta">
+              <div class="wallpaper-header">
+                <h2 class="wallpaper-title">Wave Grid &amp; Haze</h2>
+                <span class="wallpaper-res">16:9 JPEG</span>
+              </div>
+              <p class="wallpaper-desc">Atmospheric dark background with subtle frequency grid, layered sound waves and warm amber highlights.</p>
+              <div class="wallpaper-actions">
+                <button class="wp-btn wp-preview-btn" type="button" data-index="0">Preview</button>
+                <a class="wp-btn wp-btn--primary" href="assets/img/Curved-Sounds-wallpaper-1.jpeg" download="Curved-Sounds-wallpaper-1.jpeg">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Wallpaper 2 -->
+          <figure class="wallpaper-card">
+            <button class="wallpaper-trigger" type="button" data-src="assets/img/Curved-Sounds-wallpaper-2.jpeg" data-title="Minimal Oscilloscope" data-caption="Clean dark studio aesthetic with turquoise sine waves radiating horizontally across a faint technical grid.">
+              <img class="wallpaper-img" src="assets/img/Curved-Sounds-wallpaper-2.jpeg" alt="Curved Sounds wallpaper with minimalist turquoise oscilloscope sine waves" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="wallpaper-meta">
+              <div class="wallpaper-header">
+                <h2 class="wallpaper-title">Minimal Oscilloscope</h2>
+                <span class="wallpaper-res">16:9 JPEG</span>
+              </div>
+              <p class="wallpaper-desc">Clean dark studio aesthetic with turquoise sine waves radiating horizontally across a faint technical grid.</p>
+              <div class="wallpaper-actions">
+                <button class="wp-btn wp-preview-btn" type="button" data-index="1">Preview</button>
+                <a class="wp-btn wp-btn--primary" href="assets/img/Curved-Sounds-wallpaper-2.jpeg" download="Curved-Sounds-wallpaper-2.jpeg">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Wallpaper 3 -->
+          <figure class="wallpaper-card">
+            <button class="wallpaper-trigger" type="button" data-src="assets/img/Curved-Sounds-wallpaper-3.jpeg" data-title="Deep Space Nebula" data-caption="Cosmic dark slate background with muted turquoise nebula haze, delicate amber cosmic dust and concentric audio ripples.">
+              <img class="wallpaper-img" src="assets/img/Curved-Sounds-wallpaper-3.jpeg" alt="Curved Sounds wallpaper with deep space nebula and concentric ripples" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="wallpaper-meta">
+              <div class="wallpaper-header">
+                <h2 class="wallpaper-title">Deep Space Nebula</h2>
+                <span class="wallpaper-res">16:9 JPEG</span>
+              </div>
+              <p class="wallpaper-desc">Cosmic dark slate background with muted turquoise nebula haze, delicate amber dust and concentric audio ripples.</p>
+              <div class="wallpaper-actions">
+                <button class="wp-btn wp-preview-btn" type="button" data-index="2">Preview</button>
+                <a class="wp-btn wp-btn--primary" href="assets/img/Curved-Sounds-wallpaper-3.jpeg" download="Curved-Sounds-wallpaper-3.jpeg">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Wallpaper 4 -->
+          <figure class="wallpaper-card">
+            <button class="wallpaper-trigger" type="button" data-src="assets/img/Curved-Sounds-wallpaper-4.jpeg" data-title="DSP Spectrum" data-caption="Technical schematic aesthetic featuring a fine logarithmic grid, lower spectrum analyzer peaks and sparing orange markers.">
+              <img class="wallpaper-img" src="assets/img/Curved-Sounds-wallpaper-4.jpeg" alt="Curved Sounds wallpaper with DSP frequency grid and spectrum analyzer" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="wallpaper-meta">
+              <div class="wallpaper-header">
+                <h2 class="wallpaper-title">DSP Spectrum</h2>
+                <span class="wallpaper-res">16:9 JPEG</span>
+              </div>
+              <p class="wallpaper-desc">Technical schematic aesthetic featuring a fine logarithmic grid, lower spectrum analyzer peaks and sparing orange markers.</p>
+              <div class="wallpaper-actions">
+                <button class="wp-btn wp-preview-btn" type="button" data-index="3">Preview</button>
+                <a class="wp-btn wp-btn--primary" href="assets/img/Curved-Sounds-wallpaper-4.jpeg" download="Curved-Sounds-wallpaper-4.jpeg">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Wallpaper 5 -->
+          <figure class="wallpaper-card">
+            <button class="wallpaper-trigger" type="button" data-src="assets/img/Curved-Sounds-wallpaper-5.jpeg" data-title="Flowing Waveforms" data-caption="Organic overlapping sound wave ribbons emerging diagonally from deep black in turquoise and warm amber-orange.">
+              <img class="wallpaper-img" src="assets/img/Curved-Sounds-wallpaper-5.jpeg" alt="Curved Sounds wallpaper with flowing turquoise and orange sound wave ribbons" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="wallpaper-meta">
+              <div class="wallpaper-header">
+                <h2 class="wallpaper-title">Flowing Waveforms</h2>
+                <span class="wallpaper-res">16:9 JPEG</span>
+              </div>
+              <p class="wallpaper-desc">Organic overlapping sound wave ribbons emerging diagonally from deep black in turquoise and warm amber-orange.</p>
+              <div class="wallpaper-actions">
+                <button class="wp-btn wp-preview-btn" type="button" data-index="4">Preview</button>
+                <a class="wp-btn wp-btn--primary" href="assets/img/Curved-Sounds-wallpaper-5.jpeg" download="Curved-Sounds-wallpaper-5.jpeg">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Wallpaper 6 -->
+          <figure class="wallpaper-card">
+            <button class="wallpaper-trigger" type="button" data-src="assets/img/Curved-Sounds-wallpaper-6.jpeg" data-title="Quiet Horizon" data-caption="Ultra-minimalist dark charcoal studio backdrop with soft turquoise vignette glow, faint rings and a thin amber horizon line.">
+              <img class="wallpaper-img" src="assets/img/Curved-Sounds-wallpaper-6.jpeg" alt="Curved Sounds minimalist dark wallpaper with faint rings and thin amber horizon line" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="wallpaper-meta">
+              <div class="wallpaper-header">
+                <h2 class="wallpaper-title">Quiet Horizon</h2>
+                <span class="wallpaper-res">16:9 JPEG</span>
+              </div>
+              <p class="wallpaper-desc">Ultra-minimalist dark charcoal backdrop with soft turquoise glow, faint rings and a thin amber horizon line.</p>
+              <div class="wallpaper-actions">
+                <button class="wp-btn wp-preview-btn" type="button" data-index="5">Preview</button>
+                <a class="wp-btn wp-btn--primary" href="assets/img/Curved-Sounds-wallpaper-6.jpeg" download="Curved-Sounds-wallpaper-6.jpeg">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <div>&copy; Curved Sounds &middot; Jay Curve</div>
+        <div class="footer-contact">Contact: jaycurve.music(a)gmail.com</div>
+      </div>
+      <ul class="footer-links" aria-label="Footer links">
+        <li><a href="curved-forge.html">Curved Forge</a></li>
+        <li><a href="audio-engine.html">Audio Engine</a></li>
+        <li><a href="development.html">Development</a></li>
+        <li><a href="wallpapers.html">Wallpapers</a></li>
+        <li><a href="index.html#support">Support</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var triggers = Array.prototype.slice.call(document.querySelectorAll(".wallpaper-trigger"));
+      var previewBtns = Array.prototype.slice.call(document.querySelectorAll(".wp-preview-btn"));
+      if (triggers.length === 0) return;
+
+      var activeIndex = -1;
+      var lastFocus = null;
+
+      var overlay = document.createElement("div");
+      overlay.className = "wp-lightbox";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute("aria-labelledby", "wp-lightbox-title");
+      overlay.hidden = true;
+
+      var dialog = document.createElement("div");
+      dialog.className = "wp-lightbox-dialog";
+
+      var bar = document.createElement("div");
+      bar.className = "wp-lightbox-bar";
+
+      var titleEl = document.createElement("h3");
+      titleEl.className = "wp-lightbox-title";
+      titleEl.id = "wp-lightbox-title";
+
+      var actions = document.createElement("div");
+      actions.className = "wp-lightbox-actions";
+
+      var prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "wp-btn";
+      prevBtn.textContent = "Previous";
+
+      var nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "wp-btn";
+      nextBtn.textContent = "Next";
+
+      var dlLink = document.createElement("a");
+      dlLink.className = "wp-btn wp-btn--primary";
+      dlLink.textContent = "Download";
+
+      var closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "wp-btn";
+      closeBtn.textContent = "Close";
+
+      actions.appendChild(prevBtn);
+      actions.appendChild(nextBtn);
+      actions.appendChild(dlLink);
+      actions.appendChild(closeBtn);
+      bar.appendChild(titleEl);
+      bar.appendChild(actions);
+
+      var stage = document.createElement("div");
+      stage.className = "wp-lightbox-stage";
+
+      var imgEl = document.createElement("img");
+      imgEl.className = "wp-lightbox-img";
+      imgEl.setAttribute("alt", "");
+      stage.appendChild(imgEl);
+
+      var captionEl = document.createElement("p");
+      captionEl.className = "wp-lightbox-caption";
+
+      dialog.appendChild(bar);
+      dialog.appendChild(stage);
+      dialog.appendChild(captionEl);
+      overlay.appendChild(dialog);
+      document.body.appendChild(overlay);
+
+      function show(index) {
+        var total = triggers.length;
+        activeIndex = (index + total) % total;
+        var btn = triggers[activeIndex];
+        var src = btn.getAttribute("data-src") || "";
+        var title = btn.getAttribute("data-title") || "";
+        var caption = btn.getAttribute("data-caption") || "";
+        var img = btn.querySelector("img");
+
+        imgEl.setAttribute("src", src);
+        imgEl.setAttribute("alt", img ? img.getAttribute("alt") : title);
+        titleEl.textContent = title + " (" + (activeIndex + 1) + " / " + total + ")";
+        captionEl.textContent = caption;
+        dlLink.setAttribute("href", src);
+        dlLink.setAttribute("download", src.split("/").pop());
+
+        overlay.hidden = false;
+        document.body.classList.add("wp-lightbox-open");
+      }
+
+      function close() {
+        if (overlay.hidden) return;
+        overlay.hidden = true;
+        document.body.classList.remove("wp-lightbox-open");
+        imgEl.removeAttribute("src");
+        if (lastFocus && typeof lastFocus.focus === "function") {
+          lastFocus.focus();
+        }
+        lastFocus = null;
+      }
+
+      triggers.forEach(function (btn, idx) {
+        btn.addEventListener("click", function () {
+          lastFocus = btn;
+          show(idx);
+          closeBtn.focus();
+        });
+      });
+
+      previewBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = parseInt(btn.getAttribute("data-index"), 10) || 0;
+          lastFocus = btn;
+          show(idx);
+          closeBtn.focus();
+        });
+      });
+
+      prevBtn.addEventListener("click", function () { show(activeIndex - 1); });
+      nextBtn.addEventListener("click", function () { show(activeIndex + 1); });
+      closeBtn.addEventListener("click", close);
+
+      overlay.addEventListener("click", function (event) {
+        if (event.target === overlay || event.target === dialog) {
+          close();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (overlay.hidden) return;
+        if (event.key === "Escape") close();
+        else if (event.key === "ArrowLeft") show(activeIndex - 1);
+        else if (event.key === "ArrowRight") show(activeIndex + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
