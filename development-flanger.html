@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building Forge Flanger — Curved Sounds</title>
+  <meta name="description" content="Development journal article covering the implementation of the native Forge Flanger effect and first ambient experiments in Curved Forge.">
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #9ba7b4;
+    }
+
+    .article-body {
+      max-width: 720px;
+      line-height: 1.7;
+      color: #c9d1d9;
+    }
+
+    .article-body h2 {
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #e6edf3;
+      border-bottom: 1px solid #262e39;
+      padding-bottom: 0.4rem;
+    }
+
+    .article-body p {
+      margin: 0 0 1.15rem;
+    }
+
+    .article-body ul {
+      margin: 0 0 1.25rem;
+      padding-left: 1.25rem;
+    }
+
+    .article-body li {
+      margin-bottom: 0.4rem;
+    }
+
+    .article-callout {
+      margin: 1.75rem 0;
+      padding: 1rem 1.25rem;
+      background: #141920;
+      border: 1px solid #262e39;
+      border-left: 3px solid #52a8a4;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: #9ba7b4;
+    }
+
+    .article-callout strong {
+      color: #e6edf3;
+    }
+
+    .article-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+      padding: 0.15rem 0.4rem;
+      background: #141920;
+      border: 1px solid #262e39;
+      border-radius: 4px;
+      color: #e6edf3;
+    }
+
+    .article-footer-nav {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #262e39;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .article-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      color: #52a8a4;
+      text-decoration: none;
+    }
+
+    .article-back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        CURVED SOUNDS
+        <img class="brand-logo" src="assets/img/curved-sounds-logo.png" alt="" width="20" height="20">
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        Menu
+      </button>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="curved-forge.html">Curved Forge</a></li>
+          <li><a href="audio-engine.html">Audio Engine</a></li>
+          <li><a href="development.html" aria-current="page">Development</a></li>
+          <li><a href="wallpapers.html">Wallpapers</a></li>
+          <li><a href="index.html#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section section-hero" aria-labelledby="article-heading">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <a href="development.html">Development</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <span aria-current="page">Building Forge Flanger</span>
+        </nav>
+
+        <span class="section-label">Development Journal</span>
+        <h1 id="article-heading">Building Forge Flanger</h1>
+        <p class="lead">Adding a native stereo flanger effect, graphical frequency response feedback, and testing the first ambient textures inside Curved Forge.</p>
+
+        <div class="article-meta">
+          <span>December 21, 2026</span>
+          <span>&middot;</span>
+          <span>By Jay Curve</span>
+          <span>&middot;</span>
+          <span>Commit: <code class="article-code">92675ac</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact section-no-border">
+      <div class="container">
+        <article class="article-body">
+          <p>Some development days go smoothly. Others take considerably longer than expected. Today was one of the latter.</p>
+          <p>The goal was straightforward: add a native flanger effect to Curved Forge, complete with stereo modulation, a graphical frequency response display, and integration into the existing Device Rack. What started as a focused DSP task turned into a much longer development session.</p>
+
+          <h2>When Development Stalls</h2>
+          <p>The initial implementation progressed through the native C++ audio engine, covering the delay lines, feedback processing, stereo modulation, and integration with the existing effects architecture.</p>
+          <p>Midway through, progress stalled and the session had to be interrupted. Reviewing the logs showed that the last build activity had stopped well before the elapsed time suggested. Fortunately, the source changes were still intact.</p>
+          <p>The next step was to inspect what had actually been implemented, identify what remained unfinished, and continue cleanly from the existing code rather than starting over. It was a useful reminder that software development is not just about writing code—knowing when to stop, inspect, and verify matters just as much.</p>
+
+          <h2>Completing the Native Effect</h2>
+          <p>Forge Flanger runs natively inside Curved Forge's C++ audio engine. Its implementation includes:</p>
+          <ul>
+            <li>Fractional delay processing with six-point interpolation</li>
+            <li>Stereo low-frequency modulation</li>
+            <li>Positive and negative feedback</li>
+            <li>Parameter smoothing</li>
+            <li>Smooth bypass transitions</li>
+            <li>Feedback stability protection</li>
+            <li>Real-time-safe audio processing</li>
+          </ul>
+          <p>The native implementation was built and tested in both Debug and Release configurations. All 20 native test programs passed in each configuration, including regression checks for existing audio-engine functionality. These automated results were encouraging, though never a substitute for listening.</p>
+
+          <h2>A Graphical Effect</h2>
+          <p>The next stage was connecting Forge Flanger to the desktop interface. The effect exposes six controls:</p>
+          <ul>
+            <li>Rate</li>
+            <li>Depth</li>
+            <li>Manual Delay</li>
+            <li>Feedback</li>
+            <li>Stereo Phase</li>
+            <li>Mix</li>
+          </ul>
+          <p>Two graphical displays provide visual feedback. The first shows a calculated comb-filter frequency response, which becomes increasingly dense at higher frequencies as expected with flanging. The second shows the left and right stereo modulation phases.</p>
+          <p>Three factory presets provide starting points: <strong>Ambient Drift</strong>, <strong>Deep Space</strong>, and <strong>Vintage Jet</strong>. The effect also integrates fully with the existing Device Rack, including bypass, effect ordering, project persistence, and Undo/Redo.</p>
+
+          <h2>The First Ambient Test</h2>
+          <p>The most rewarding part of the day came when I finally started experimenting with Forge Synth and the native effects. Combining Forge Flanger with Forge Reverb and Forge Delay began producing the kind of slowly evolving textures I enjoy using in ambient music.</p>
+          <p>Curved Forge is still under development, but being able to sit down and make music with its own synthesizer and effects is exactly why I started building it. The goal has never been to create the longest possible feature list—I want a music-making environment that feels comfortable, sounds good, and encourages experimentation.</p>
+
+          <h2>Small Details Matter</h2>
+          <p>The day also included a small interface refinement: the collapsed Device Rack effect cards received more consistent labels and status indicators. It is a minor visual detail, but these things matter when working with an application for hours at a time.</p>
+
+          <div class="article-callout">
+            <strong>End of Day — Commit <code class="article-code">92675ac</code></strong><br>
+            The completed Forge Flanger implementation and approved Device Rack refinements were committed to the development repository. More testing and refinement remain ahead, but today ended with something tangible: another native effect, a more consistent interface, and the first encouraging ambient experiments using Curved Forge's own tools.
+          </div>
+
+          <div class="article-footer-nav">
+            <a class="article-back-link" href="development.html">&larr; Back to Development Journal</a>
+            <span class="article-meta" style="margin-top: 0;">Jay Curve &middot; Curved Sounds</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <div>&copy; Curved Sounds &middot; Jay Curve</div>
+        <div class="footer-contact">Contact: jaycurve.music(a)gmail.com</div>
+      </div>
+      <ul class="footer-links" aria-label="Footer links">
+        <li><a href="curved-forge.html">Curved Forge</a></li>
+        <li><a href="audio-engine.html">Audio Engine</a></li>
+        <li><a href="development.html">Development</a></li>
+        <li><a href="wallpapers.html">Wallpapers</a></li>
+        <li><a href="index.html#support">Support</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
