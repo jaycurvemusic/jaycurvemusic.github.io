@@ -292,7 +292,26 @@
       "limitations": [
         "Not implemented and not a release commitment."
       ]
-    }
+    },
+    {
+    "id": "forge-flanger",
+    "order": 11,
+    "title": "Building Forge Flanger and First Ambient Tests",
+    "status": "Implemented",
+    "period": "December 2026",
+    "summary": "Added the native Forge Flanger effect with stereo modulation, positive and negative feedback, two real-time graphical displays, and full Device Rack integration. After a stalled session required stepping back to inspect and verify existing source changes, development resumed smoothly from the intact code. The day concluded with refined collapsed Device Rack labels and encouraging first ambient experiments combining Forge Synth, Forge Flanger, Forge Reverb and Forge Delay.",
+    "technicalNotes": [
+      "Native C++ DSP implementation includes fractional delay processing with six-point interpolation, stereo low-frequency modulation, parameter smoothing, smooth bypass transitions, feedback stability protection and real-time-safe processing.",
+      "Desktop interface exposes six controls (Rate, Depth, Manual Delay, Feedback, Stereo Phase, Mix) alongside a calculated comb-filter frequency response display and a stereo LFO phase display.",
+      "Includes three factory presets (Ambient Drift, Deep Space, Vintage Jet) and full Device Rack support (bypass, ordering, persistence, Undo/Redo).",
+      "Refined collapsed Device Rack effect cards with more consistent labels and status indicators.",
+      "Committed to the development repository (commit 92675ac)."
+    ],
+    "validation": "All 20 native C++ test programs passed in both Debug and Release configurations, including regression checks for existing audio-engine functionality. Followed by hands-on ambient playback testing with Forge Synth and native effects.",
+    "knownLimitations": "Further listening evaluation and subtle UI polish remain ongoing as development continues.",
+    "image": null,
+    "articleUrl": "development-flanger.html"
+  }
   ],
   "screenshotGallery": [
     {
@@ -358,24 +377,4 @@
     "Do not invent dates or change planned work to completed.",
     "Validate JSON and run the website build before publishing."
   ]
-},
-{
-    "id": "forge-flanger",
-    "order": 11,
-    "title": "Building Forge Flanger and First Ambient Tests",
-    "status": "Implemented",
-    "period": "December 2026",
-    "summary": "Added the native Forge Flanger effect with stereo modulation, positive and negative feedback, two real-time graphical displays, and full Device Rack integration. After a stalled session required stepping back to inspect and verify existing source changes, development resumed smoothly from the intact code. The day concluded with refined collapsed Device Rack labels and encouraging first ambient experiments combining Forge Synth, Forge Flanger, Forge Reverb and Forge Delay.",
-    "technicalNotes": [
-      "Native C++ DSP implementation includes fractional delay processing with six-point interpolation, stereo low-frequency modulation, parameter smoothing, smooth bypass transitions, feedback stability protection and real-time-safe processing.",
-      "Desktop interface exposes six controls (Rate, Depth, Manual Delay, Feedback, Stereo Phase, Mix) alongside a calculated comb-filter frequency response display and a stereo LFO phase display.",
-      "Includes three factory presets (Ambient Drift, Deep Space, Vintage Jet) and full Device Rack support (bypass, ordering, persistence, Undo/Redo).",
-      "Refined collapsed Device Rack effect cards with more consistent labels and status indicators.",
-      "Committed to the development repository (commit 92675ac)."
-    ],
-    "validation": "All 20 native C++ test programs passed in both Debug and Release configurations, including regression checks for existing audio-engine functionality. Followed by hands-on ambient playback testing with Forge Synth and native effects.",
-    "knownLimitations": "Further listening evaluation and subtle UI polish remain ongoing as development continues.",
-    "image": null,
-    "articleUrl": "development-flanger.html"
-  }
-
+}
