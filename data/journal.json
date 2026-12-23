@@ -311,7 +311,26 @@
     "knownLimitations": "Further listening evaluation and subtle UI polish remain ongoing as development continues.",
     "image": null,
     "articleUrl": "development-flanger.html"
-  }
+  },
+  {
+      "id": "dec-22-sound-tape-progress",
+      "title": "A Long Day of Sound, Tape and Progress",
+      "category": "Development",
+      "status": "implemented-iterating-and-planned",
+      "period": "December 22, 2026",
+      "summary": "Continued expanding the native FX collection with Forge Phaser testing and approval, early concept and UI design for Forge Tape, and workflow discoveries around real-time audio clip dragging, grid snapping and EQ band shaping. Curved Forge is moving closer to being used for complete music projects, with Master Audio Export as the next major milestone.",
+      "details": [
+        "Forge Phaser continued the established FX design approach with sound-shaping controls and a clear graphical display, reaching a state where the developer tested and approved its operation.",
+        "Forge Tape development explored bringing analog saturation, warmth and subtle pitch movement into the signal chain with a cassette-inspired interface featuring rotating reels and VU meters.",
+        "Audio-thread priority remains a core design constraint: UI animations in Forge Tape must stay lightweight and never interfere with the DSP engine.",
+        "Identified practical workflow improvements for real recordings, including visible mouse-tracking when dragging audio clips, predictable grid snapping and refining frequency-width/shape controls in Forge EQ.",
+        "A practical production goal is guiding development: using Curved Forge as part of mixing and mastering a lo-fi jazz album, answering whether a full song can be finished inside the DAW."
+      ],
+      "limitations": [
+        "Forge Saturator (for more direct harmonic coloration and distortion) remains planned.",
+        "Master Audio Export, automation, VST3/CLAP plugin hosting and Forge Atmosphere (wavetable and granular ambient synthesizer targeted for early 2027) remain planned or in early stages."
+      ]
+    }  
   ],
   "screenshotGallery": [
     {
