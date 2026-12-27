@@ -502,13 +502,33 @@
         "And today, for the first time, I was able to take a complete production all the way through to a finished audio export.",
         "That is why I started building Curved Forge in the first place."
       ]
-    }
+    },
+    {
+  "id": "studio-progress-sampler-browser-vst3-2026-12",
+  "order": 12,
+  "published": true,
+  "date": "2026-12-27",
+  "quarter": "Q4 2026",
+  "title": "A Few Busy Days in the Studio: Forge Sampler, Forge Browser & Initial VST3 Hosting",
+  "status": "In Development",
+  "summary": "A productive end-of-year stretch moved Curved Forge further from a technical experiment into a usable music-making environment. Recent additions include Forge Sampler, the collapsible Forge Browser panel, real musical arrangement and export sessions, and an initial VST3 hosting implementation tested with Vital and Arturia Pigments. Heading into 2027, the focus includes broader plugin compatibility, experimental instruments, new ways of generating musical material and a return to ambient production.",
+  "technicalDetails": [
+    "Added Forge Sampler to turn individual audio recordings into playable instruments, including sample editing, looping, fades, modulation and randomized playback positions.",
+    "Paired Forge Sampler and Forge Synth with the growing collection of native Forge effects for musical arrangements and finished audio exports.",
+    "Introduced Forge Browser as a collapsible panel on the right side of the workspace, replacing the separate plugin browser window and grouping available instruments and effects in one place with room for audio files and future resources.",
+    "Implemented the first stage of general-purpose VST3 plugin hosting on top of existing plugin discovery, allowing instruments to process MIDI and generate audio through the Forge engine."
   ],
-  "signoff": {
-    "author": "Jay Curve",
-    "organization": "Curved Sounds",
-    "date": "December 23, 2026"
-  }
+  "validationResults": [
+    "Tested Forge Sampler with piano samples, synthesizer sounds and varied MIDI arrangements, including imperfect source recordings.",
+    "Built small arrangements and exported finished audio to evaluate musical responsiveness, effect feel and workflow beyond automated tests.",
+    "Confirmed in initial automated VST3 hosting tests that both Vital and Arturia Pigments process MIDI and generate audio through the Forge engine."
+  ],
+  "knownLimitations": [
+    "Native VST3 plugin editors are not yet implemented.",
+    "Proper restoration of plugin settings is still pending.",
+    "Broader compatibility testing across additional VST3 plugins is still needed for general-purpose hosting.",
+    "Audio file browsing and additional resource types in Forge Browser are left for future updates."
+  ]
 }
   ],
   "screenshotGallery": [
